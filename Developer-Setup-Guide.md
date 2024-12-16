@@ -38,7 +38,7 @@ Visit the following page to download GitHub Desktop: https://desktop.github.com/
 To set up GitHub Desktop, follow Parts 1 and 2 of the [Getting started with GitHub Desktop](https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop) guide. Part 3 is about contributing to projects and adding and cloning repositories, but this setup guide will walk you through this process for Aris.
 
 ## Forking the Repository
-Follow the following steps to fork the main repository:
+Follow these steps to fork the main repository:
 
 1. Go to the the main Aris repository: https://github.com/Bram-Hub/aris
 2. Press the "Fork" button on the top right side of the page.
@@ -53,7 +53,7 @@ The one operation that GitHub Desktop cannot do is syncing your forked repositor
 ## Opening the Project with VSCode
 After opening VSCode, click on file in the top-left corner. Then click on the "Open Folder" button. Navigate to `C:\Users\your_username\Documents\GitHub\aris` (or if you changed the path in the previous step, whatever path you changed it to) and open the folder. After a few moments, VSCode should open the project up. In the **Explorer** section in the top-left corner, you will find an ARIS tab that contains all the associated files.
 
-## Running Aris locally
+## Running Aris Locally
 To run Aris locally, 
 
 1. First open a terminal and navigate to the Aris project directory. For example:
@@ -88,17 +88,25 @@ This is because Aris incorporates `integrity` attributes in its HTML. The `integ
 
 If you encounter this issue, simply comment out the `integrity` attributes, re-execute the commands, and reload the localhost page. Once reloaded, Aris should load properly. **However**, ensure that you restore the `integrity` attributes before uploaded your changes to the work directory.
 
-## Uploading Changes to Live
+## Uploading Changes Live
 When you're ready to upload your changes from your local project to the main website, it's important to ensure your code is clean, well-formatted, and builds correctly. Follow these steps to prepare your changes:
 
-1. `cargo update`
-2. `cargo fmt`
-3. `cargo clippy`
-4. `cargo test`
-
-Additionally, make sure your wasm-pack builds correctly by running
+1. Run the following commands in a terminal to update dependencies, format your code, and verify functionality through tests:
+```bash
+cargo update
+cargo fmt
+cargo clippy
+cargo test````
+```
+2. Verify that your wasm-pack build works correctly by running:
 ```bash
 wasm-pack build web-app --target web --out-dir static/pkg
 ```
+Once all the checks pass and your project runs as expected, you can push your changes live. **Remember:** Before pushing your changes live, make sure to restore the `integrity` attributes in your HTML index file. This is essential for maintaining the security and integrity of the website.
 
-Once your code passes and executes correctly, you are ready to push your changes live. First, open up GitHub Desktop and commit your changes. You must write a message describing your commit. Once everything has been committed, click on the Push button on the top. Then, open your GitHub repository on your browser, open a pull request from your bracnh to the main branch, write a message describing your changes. Once you hit upload, the aris repository will process the new changes, and deploy a new GitHub page for [the aris website](https://aris.bram-hub.com/). After a few moments, the website will contain your changes.
+1. Open **GitHub Desktop** and commit your changes. Be sure to include a clear commit message summarizing the updates.
+2. Click the **Push** button to upload your changes to your GitHub repository.
+3. Navigate to your repository on GitHub in your browser. Open a pull request from your branch to the `main` branch, providing a detailed description of your changes.
+4. Once you submit the pull request, the Aris repository will process the updates and deploy a new version of the website at https://aris.bram-hub.com/.
+
+After a few moments, the website will reflect your changes.
