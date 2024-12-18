@@ -1,6 +1,12 @@
 # Implementing a New Rule Test
 This page aims to be a straightforward guide for developers in creating a new rule test for Aris. Testing rules is critical to ensure they behave as expected within Aris. In this example, we will create tests for <a href="https://en.wikipedia.org/wiki/Conjunction_introduction">∧ Introduction</a>, a fundamental prepositional inference rule used in logic.
 
+### Table of Contents
+- [Step 1: Locate the Test File](#step-1-locate-the-test-file)
+- [Step 2: Create a Test Function](#step-2-create-a-test-function)
+- [Step 3: Add the Test to the Test Suite](#step-3-add-the-test-to-the-test-suite)
+- [Step 4: Run and Verify the Test](#step-4-run-and-verify-the-test)
+
 ## Step 1: Locate the Test File
 Navigate to the `aris/src/proofs/proof_tests.rs` file. This is where proof-related unit tests are defined.
 
