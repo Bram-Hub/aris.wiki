@@ -44,7 +44,7 @@ For enums beyond `PredicateInference`, the pattern continues with additional `In
 ```
 
 ## Step 3: Implement Rule Behavior in `impl RuleT`
-Each rule must implement its behavior within the RuleT trait for its enum. Add logic to the following methods:
+Each rule must implement its behavior within the RuleT trait for its enum. For ∧ Introduction, all code is located inside `impl RuleT for PropositionalInference`. Add logic to the following methods:
 
 `get_name`
 
