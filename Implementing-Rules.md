@@ -150,7 +150,7 @@ fn check<P: Proof>(
 }
 ```
 
-Congratulations, you've added a rule to Aris! Your next step is to [implement testing for the new rule](https://github.com/Bram-Hub/aris/wiki/Implementing-Tests).
+Congratulations, you've added a rule to Aris! Your next step is to [implement testing for the new rule](Implementing-Rule-Tests).
 
 ## Next Steps
 This tutorial was intended to give a simple overview of the anatomy of a puzzle in Aris. However, this will (hopefully) have given the reader enough information to be able to read and navigate the source code independently, where the wealth of examples and comments will help to explain the minutia of rules and the application in general.
