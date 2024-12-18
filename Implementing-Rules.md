@@ -4,9 +4,9 @@ In this example, we will create <a href="https://en.wikipedia.org/wiki/Conjuncti
 a fundamental prepositional inference rule used in logic.
 
 ### Table of Contents
-- [Step 1: Locate the `rule.rs` File](#step1)
-- [Step 2: Declare the Rule in `declare_rules!`](#step2)
-- [Step 3: Implement Rule Behavior in `impl RuleT`](#step3)
+- [Step 1: Locate the `rule.rs` File](#step-1-locate-the-rulesrs-file)
+- [Step 2: Declare the Rule in `declare_rules!`](#step-2-declare-the-rule-in-declare_rules)
+- [Step 3: Implement Rule Behavior in `impl RuleT`](#step-3-implement-rule-behavior-in-impl-rulet)
 
 ## Step 1: Locate the `rules.rs` File
 Start by navigating to the `rules.rs` file in the `aris/src` directory. Inside this file, you'll find several enums representing various rule categories, such as:
