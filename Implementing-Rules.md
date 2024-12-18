@@ -13,7 +13,7 @@ Start by navigating to the `rules.rs` file in the `aris/src` directory. Inside t
 * Propositional Inference Rules
 * Predicate Inference Rules
 * Boolean Inference Rules
-and the list goes on
+* ...
 
 Since ∧ Introduction is a propositional inference rule, it should be added under the `PropositionalInference` enum. Update the enum by including the new rule:
 ```rust
@@ -33,7 +33,7 @@ For propositional inference rules like ∧ Introduction, the rule is defined wit
 ```rust
         [AndIntro, "CONJUNCTION", (SharedChecks(Inl(PrepositionalInference::AndIntro)))],
 ```
-**Adding Rules to Other Enums**
+### Adding Rules to Other Enums
 If you're adding a rule to a different enum, such as `PredicateInference`, you'll need to incrementally nest the `Inr` wrapper for each additional level. For example:
 ```rust
         [ForallIntro, "UNIVERSAL_GENERALIZATION", (SharedChecks(Inr(Inl(PredicateInference::ForallIntro))))],
@@ -150,7 +150,7 @@ fn check<P: Proof>(
 }
 ```
 
-Congratulations, you've added a rule to Aris! Your next step is to [implement testing for the new rule]().
+Congratulations, you've added a rule to Aris! Your next step is to [implement testing for the new rule](https://github.com/Bram-Hub/aris/wiki/Implementing-Tests).
 
 ## Next Steps
 This tutorial was intended to give a simple overview of the anatomy of a puzzle in LEGUP. However, this will (hopefully) have given the reader enough information to be able to read and navigate the source code independently, where the wealth of examples and comments will help to explain the minutia of rules and the application in general.
