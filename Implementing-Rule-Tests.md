@@ -114,4 +114,7 @@ cargo test
     * If your test passes, it will be marked as `ok`.
     * If it fails, the output will include detailed information about the failure (e.g., mismatched expectations or incorrect rule behavior).
 
+## Step 5: Add Documentation
+Once you have implemented your new rule test, you must add documentation into the [Test Suite Documentation](https://github.com/Bram-Hub/aris/wiki/Test-Suite-Documentation) page. This is to ensure consistency, clarity, and traceability for Aris rule tests.
+
 Congratulations, you've added a new rule test to Aris!
