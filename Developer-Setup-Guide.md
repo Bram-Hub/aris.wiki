@@ -96,7 +96,7 @@ When you're ready to upload your changes from your local project to the main web
 cargo update
 cargo fmt
 cargo clippy
-cargo test````
+cargo test
 ```
 2. Verify that your wasm-pack build works correctly by running:
 ```bash
