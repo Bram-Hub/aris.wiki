@@ -1,4 +1,4 @@
-[Here](https://github.com/Bram-Hub/LEGUP/wiki/Implementing-Rule-Tests) is a tutorial for creating tests.
+[Here](https://github.com/Bram-Hub/Aris/wiki/Implementing-Rule-Tests) is a tutorial for creating tests.
 
 These are the existing test docs:
 
