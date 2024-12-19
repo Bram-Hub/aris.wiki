@@ -539,7 +539,7 @@ These are the existing test docs:
 34 | _|_ & P & X & F ; Complement, [32] (Invalid: Additional terms make justification incorrect)
 ```
 
-## 29. Test `test_identity`
+## 29. Test: `test_identity`
 ```text
 1  | A & ^|^
 2  | ^|^ & A
