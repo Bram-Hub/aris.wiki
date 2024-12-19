@@ -53,16 +53,16 @@ These are the existing test docs:
 
 ## 6. Test: `test_contradictionintro`
 ```text
-1 | A
-2 | ~A
-3 | ~~A
-4 | B
-  | ---
-5 | _|_ ; ContradictionIntro, [1, 2]
-6 | _|_ ; ContradictionIntro, [2, 3]
-7 | _|_ ; ContradictionIntro, [1, 3] (Invalid: A and ~~A do not contradict)
-8 | _|_ ; ContradictionIntro, [1, 4] (Invalid: A and B do not contradict)
-9 | Q(E, D) ; ContradictionIntro, [1, 2] (Invalid: Incorrect conclusion type)
+1  | A
+2  | ~A
+3  | ~~A
+4  | B
+   | ---
+5  | _|_ ; ContradictionIntro, [1, 2]
+6  | _|_ ; ContradictionIntro, [2, 3]
+7  | _|_ ; ContradictionIntro, [1, 3] (Invalid: A and ~~A do not contradict)
+8  | _|_ ; ContradictionIntro, [1, 4] (Invalid: A and B do not contradict)
+9  | Q(E, D) ; ContradictionIntro, [1, 2] (Invalid: Incorrect conclusion type)
 10 | _|_ ; ContradictionIntro, [2, 1]
 ```
 
@@ -82,16 +82,16 @@ These are the existing test docs:
 
 ## 8. Test: `test_impelim`
 ```text
-1 | P
-2 | P -> Q
-3 | Q
-4 | A
-5 | A -> A
-  | ---
-6 | Q ; ImpElim, [1, 2]
-7 | Q ; ImpElim, [2, 1]
-8 | B ; ImpElim, [1, 2] (Invalid: Conclusion does not follow)
-9 | P ; ImpElim, [3, 2] (Invalid: P is the antecedent, not the conclusion)
+1  | P
+2  | P -> Q
+3  | Q
+4  | A
+5  | A -> A
+   | ---
+6  | Q ; ImpElim, [1, 2]
+7  | Q ; ImpElim, [2, 1]
+8  | B ; ImpElim, [1, 2] (Invalid: Conclusion does not follow)
+9  | P ; ImpElim, [3, 2] (Invalid: P is the antecedent, not the conclusion)
 10 | P ; ImpElim, [2, 3] (Invalid: Incorrect order of dependencies)
 11 | B ; ImpElim, [3, 4] (Invalid: A does not imply B)
 12 | Q ; ImpElim, [2, 4] (Invalid: A is not related to P -> Q)
@@ -121,33 +121,33 @@ These are the existing test docs:
 
 ## 10. Test: `test_impintro`
 ```text
-1  | A
-2  | B
-   | ---
-   | Subproof:
-   |   3 | A
-   |     | ---
-   |   4 | B ; Reiteration, [2]
-5  | A -> B ; ImpIntro, [Subproof: 3-4]
-   | ---
-   | Subproof:
-   |   6 | A
-   |     | ---
-   |   7 | A ; Reiteration, [1]
-8  | A -> A ; ImpIntro, [Subproof: 6-7]
-9  | B -> A ; ImpIntro, [Subproof: 3-4] (Invalid: Premises do not lead to `B -> A`)
+1 | A
+2 | B
+  | ---
+  | Subproof:
+  |   3 | A
+  |     | ---
+  |   4 | B ; Reiteration, [2]
+5 | A -> B ; ImpIntro, [Subproof: 3-4]
+  | ---
+  | Subproof:
+  |   6 | A
+  |     | ---
+  |   7 | A ; Reiteration, [1]
+8 | A -> A ; ImpIntro, [Subproof: 6-7]
+9 | B -> A ; ImpIntro, [Subproof: 3-4] (Invalid: Premises do not lead to `B -> A`)
 ```
 
 ## 11. Test: `test_notintro`
 ```text
-1  | A -> _|_
-   | ---
-   | Subproof:
-   |   2 | A
-   |     | ---
-   |   3 | _|_ ; ImpElim, [1, 2]
-4  | ~A ; NotIntro, [Subproof: 2-3]
-5  | ~B ; NotIntro, [Subproof: 2-3] (Invalid: Subproof assumes `A`, not `B`)
+1 | A -> _|_
+  | ---
+  | Subproof:
+  |   2 | A
+  |     | ---
+  |   3 | _|_ ; ImpElim, [1, 2]
+4 | ~A ; NotIntro, [Subproof: 2-3]
+5 | ~B ; NotIntro, [Subproof: 2-3] (Invalid: Subproof assumes `A`, not `B`)
 ```
 
 ## 12. Test: `test_orelim`
@@ -440,31 +440,53 @@ These are the existing test docs:
 
 ## 25. Test: `test_idempotence`
 ```text
-1 | A & A
-2 | A | A
-3 | A & A & A & A & A
-4 | (A | A) & (A | A)
-5 | (A | A) & (B | B)
-  | ---
-6 | A ; Idempotence, [1]
-7 | A ; Idempotence, [2]
-8 | A ; Idempotence, [3]
-9 | A ; Idempotence, [4]
-10 | A & B ; Idempotence, [5]
-11 | A ; Idempotence, [5] (Invalid: Ignored second operand)
+1  | A & A
+2  | A | A
+3  | A & A & A & A & A
+4  | (A | A) & (A | A)
+5  | (A | A) & (B | B)
+6  | (A | (A | A)) & ((B & B) | B)
+7  | A & A & B
+8  | (¬A | (¬B | (¬C | (¬A | ¬B)))) & D
+9  | W | (¬X & (¬Y & (¬Z & (¬X & ¬Y))))
+27 | (P | Q) & (P | R) & (P | Q)
+29 | P ∧ R ∧ (P ∨ Q)
+   | ---
+10 | A ; Idempotence, [1]
+11 | A ; Idempotence, [2]
+12 | A ; Idempotence, [3]
+13 | A ; Idempotence, [4]
+14 | A & B ; Idempotence, [5]
+15 | A ; Idempotence, [5] (Invalid: A not derivable from `(A | A) & (B | B)`)
+16 | B ; Idempotence, [5] (Invalid: B not derivable from `(A | A) & (B | B)`)
+17 | A | B ; Idempotence, [5] (Invalid: AND switched with OR)
+18 | A & B ; Idempotence, [6]
+19 | (A | A) & B ; Idempotence, [6]
+20 | A & (B | B) ; Idempotence, [6]
+21 | A ; Idempotence, [6] (Invalid: Conclusion does not follow premise)
+22 | A ; Idempotence, [7] (Invalid: Conclusion does not follow premise)
+23 | B ; Idempotence, [7] (Invalid: Conclusion does not follow premise)
+24 | A & B ; Idempotence, [7]
+25 | (¬A | ¬B | ¬C) & D ; Idempotence, [8]
+26 | W | (¬X & ¬Y & ¬Z) ; Idempotence, [9]
+28 | (P | Q) & (P | R) ; Idempotence, [27]
+30 | P ∧ R ∧ Q ; Idempotence, [29] (Invalid: Simplification contradicts the logical structure)
 ```
 
 ## 26. Test: `test_doublenegation`
 ```text
-1 | ~~A & A
-2 | P & Q & ~~~~(~~R | S)
-3 | ~P -> Q
-  | ---
-4 | A & A ; DoubleNegation, [1]
-5 | ~~P & Q & ~~~~(R | ~~~~S) ; DoubleNegation, [2]
-6 | P & Q & (R | S) ; DoubleNegation, [2]
-7 | ~~~P -> ~~~~Q ; DoubleNegation, [3]
-8 | ~A & A ; DoubleNegation, [1] (Invalid: Negation applied inconsistently)
+1  | ~~A & A
+2  | P & Q & ~~~~(~~R | S)
+3  | ~P -> Q
+   | ---
+4  | A & A ; DoubleNegation, [1]
+5  | A & ~~~~A ; DoubleNegation, [1]
+6  | ~~P & Q & ~~~~(R | ~~~~S) ; DoubleNegation, [2]
+7  | ~~P & Q & (R | ~~~~S) ; DoubleNegation, [2]
+8  | P & Q & (R | S) ; DoubleNegation, [2]
+9  | ~~~P -> ~~~~Q ; DoubleNegation, [3]
+10 | ~A & A ; DoubleNegation, [1] (Invalid: Misapplied negation structure)
+11 | ~~~~P -> ~~~Q ; DoubleNegation, [3] (Invalid: Misapplied negation structure)
 ```
 
 ## 27. Test: `test_distribution`
@@ -474,7 +496,7 @@ These are the existing test docs:
   | ---
 3 | (A & B) | (A & C) ; Distribution, [1]
 4 | A & (B | C) ; Distribution, [2]
-5 | (B | C) & A ; Distribution, [2] (Invalid: Distribution reversed)
+5 | (B | C) & A ; Distribution, [2]
 6 | A | (B & C) ; Distribution, [2] (Invalid: Format mismatch)
 ```
 
